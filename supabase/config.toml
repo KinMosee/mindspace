@@ -1,0 +1,10 @@
+project_id = "qwizmmarzdkbkxpqvaho"
+
+[functions.ai-chat]
+verify_jwt = false
+
+[functions.create-therapist]
+verify_jwt = false
+
+[functions.send-booking-notification]
+verify_jwt = false
