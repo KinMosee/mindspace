@@ -10,8 +10,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Check,
-  Video,
-  Mic,
   MessageSquare,
   Filter,
 } from "lucide-react";
@@ -49,12 +47,6 @@ const DURATIONS = [
   { value: 120, label: "2 hours" },
 ];
 
-const SESSION_MODES = [
-  { value: "video", label: "Video Call", icon: Video },
-  { value: "audio", label: "Audio Call", icon: Mic },
-  { value: "chat", label: "Chat", icon: MessageSquare },
-];
-
 const SPECIALIZATION_CATEGORIES = [
   "Anxiety",
   "Depression",
@@ -87,7 +79,6 @@ export default function BookSession() {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [selectedDuration, setSelectedDuration] = useState<number>(60);
-  const [selectedMode, setSelectedMode] = useState<string>("video");
   const [notes, setNotes] = useState("");
   const [booking, setBooking] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date());
@@ -193,7 +184,7 @@ export default function BookSession() {
         therapistId: selectedTherapist._id,
         scheduledAt: scheduledAt.toISOString(),
         durationMinutes: selectedDuration,
-        sessionMode: selectedMode,
+        sessionMode: "chat",
         notes: notes || undefined,
       });
       toast.success(
@@ -220,12 +211,6 @@ export default function BookSession() {
       return therapist.userId.fullName[0];
     }
     return "T";
-  };
-
-  const getModeIcon = (mode: string) => {
-    const modeOption = SESSION_MODES.find((m) => m.value === mode);
-    const Icon = modeOption?.icon || Video;
-    return <Icon className="w-4 h-4" />;
   };
 
   if (loading) {
@@ -498,34 +483,6 @@ export default function BookSession() {
                     </Select>
                   </div>
 
-                  {/* Session Mode */}
-                  <div className="bg-card rounded-2xl border border-border p-6">
-                    <h3 className="font-semibold text-foreground mb-4">
-                      Session Mode
-                    </h3>
-                    <div className="grid grid-cols-3 gap-2">
-                      {SESSION_MODES.map((mode) => {
-                        const Icon = mode.icon;
-                        return (
-                          <button
-                            key={mode.value}
-                            onClick={() => setSelectedMode(mode.value)}
-                            className={`p-4 rounded-xl text-center transition-all ${
-                              selectedMode === mode.value
-                                ? "bg-primary text-primary-foreground"
-                                : "bg-muted hover:bg-muted/80 text-foreground"
-                            }`}
-                          >
-                            <Icon className="w-6 h-6 mx-auto mb-2" />
-                            <span className="text-sm font-medium">
-                              {mode.label}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
                   {/* Time Slots */}
                   <div className="bg-card rounded-2xl border border-border p-6">
                     <h3 className="font-semibold text-foreground mb-4">
@@ -625,12 +582,13 @@ export default function BookSession() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    {getModeIcon(selectedMode)}
+                    <MessageSquare className="w-5 h-5 text-muted-foreground" />
                     <div>
-                      <div className="text-sm text-muted-foreground">Mode</div>
+                      <div className="text-sm text-muted-foreground">
+                        Session Type
+                      </div>
                       <div className="font-medium text-foreground">
-                        {SESSION_MODES.find((m) => m.value === selectedMode)
-                          ?.label || "Video Call"}
+                        Chat Session
                       </div>
                     </div>
                   </div>

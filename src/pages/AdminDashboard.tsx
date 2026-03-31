@@ -26,10 +26,11 @@ import {
   User,
   Video,
   AudioLines,
-  MessageSquare,
   Stethoscope,
   Tag,
   Folder,
+  Mail,
+  Timer,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import api, { Therapist, Booking } from "@/lib/api";
@@ -799,6 +800,29 @@ function BookingsTab() {
     return "Unknown Client";
   };
 
+  const getClientEmail = (booking: Booking) => {
+    if (typeof booking.userId === "object" && booking.userId?.email)
+      return booking.userId.email;
+    return "No email";
+  };
+
+  const getTherapistEmail = (booking: Booking) => {
+    if (
+      typeof booking.therapistId === "object" &&
+      booking.therapistId?.userId
+    ) {
+      const therapist = booking.therapistId.userId as any;
+      return therapist.email || "No email";
+    }
+    return "No email";
+  };
+
+  const getSessionDuration = (booking: Booking) => {
+    return booking.durationMinutes
+      ? `${booking.durationMinutes} minutes`
+      : "Not specified";
+  };
+
   const getTherapistInitials = (booking: Booking) => {
     const name = getTherapistName(booking);
     return name
@@ -858,7 +882,10 @@ function BookingsTab() {
                   {booking.status}
                 </span>
                 <button
-                  onClick={() => setSelectedBooking(booking)}
+                  onClick={() => {
+                    setSelectedBooking(booking);
+                    setShowInfoDialog(true);
+                  }}
                   className="p-2 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <Info className="w-4 h-4" />
@@ -892,6 +919,10 @@ function BookingsTab() {
                     <p className="font-medium text-foreground">
                       {getTherapistName(selectedBooking)}
                     </p>
+                    <p className="text-sm text-muted-foreground flex items-center gap-1">
+                      <Mail className="w-3 h-3" />
+                      {getTherapistEmail(selectedBooking)}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -909,6 +940,10 @@ function BookingsTab() {
                     <p className="font-medium text-foreground">
                       {getClientName(selectedBooking)}
                     </p>
+                    <p className="text-sm text-muted-foreground flex items-center gap-1">
+                      <Mail className="w-3 h-3" />
+                      {getClientEmail(selectedBooking)}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -916,7 +951,7 @@ function BookingsTab() {
                 <h4 className="font-medium text-sm text-muted-foreground uppercase tracking-wide">
                   Session Details
                 </h4>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-3 gap-3">
                   <div className="p-3 bg-muted/50 rounded-lg">
                     <div className="flex items-center gap-2 mb-1">
                       <Calendar className="w-4 h-4 text-muted-foreground" />
@@ -941,6 +976,17 @@ function BookingsTab() {
                       {new Date(
                         selectedBooking.scheduledAt,
                       ).toLocaleTimeString()}
+                    </p>
+                  </div>
+                  <div className="p-3 bg-muted/50 rounded-lg">
+                    <div className="flex items-center gap-2 mb-1">
+                      <Timer className="w-4 h-4 text-muted-foreground" />
+                      <span className="text-xs text-muted-foreground">
+                        Duration
+                      </span>
+                    </div>
+                    <p className="font-medium text-foreground">
+                      {getSessionDuration(selectedBooking)}
                     </p>
                   </div>
                 </div>

@@ -1,22 +1,35 @@
 import { Link } from "react-router-dom";
 import { Heart, Mail, Phone } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 
 const footerLinks = {
   platform: [
-    { name: "Find a Therapist", href: "/therapists" },
+    { name: "Find a Therapist", href: "/book", authRequired: true },
     { name: "Book a Session", href: "/book" },
     { name: "Community", href: "/community" },
-    { name: "Resources", href: "/resources" },
   ],
   resources: [
     { name: "Blog", href: "/blog" },
-    { name: "Mental Health Tips", href: "/resources" },
-    { name: "Support", href: "/support" },
+    { name: "Mental Health Tips", href: "/blog" },
+    { name: "Support", href: "/blog" },
   ],
   company: [{ name: "About Us", href: "/about" }],
 };
 
 export function Footer() {
+  const { user } = useAuth();
+
+  const getPlatformHref = (link: {
+    name: string;
+    href: string;
+    authRequired?: boolean;
+  }) => {
+    if (link.authRequired && !user) {
+      return "/auth";
+    }
+    return link.href;
+  };
+
   return (
     <footer className="bg-muted/30 border-t border-border">
       <div className="container mx-auto px-4 py-12 lg:py-16">
@@ -44,11 +57,11 @@ export function Footer() {
                 hello@mindspace.com
               </a>
               <a
-                href="tel:+1234567890"
+                href="tel:+254114600690"
                 className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
                 <Phone className="w-4 h-4" />
-                +1 (234) 567-890
+                +254 114 600690
               </a>
             </div>
           </div>
@@ -60,7 +73,7 @@ export function Footer() {
               {footerLinks.platform.map((link) => (
                 <li key={link.name}>
                   <Link
-                    to={link.href}
+                    to={getPlatformHref(link)}
                     className="text-sm text-muted-foreground hover:text-primary transition-colors"
                   >
                     {link.name}
@@ -106,9 +119,9 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-center items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            © 2024 MindSpace. All rights reserved.
+            © 2026 MindSpace. All rights reserved.
           </p>
         </div>
       </div>

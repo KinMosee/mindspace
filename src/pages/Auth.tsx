@@ -257,24 +257,7 @@ export default function Auth() {
             </Button>
           </form>
 
-          <div className="mt-6 text-center space-y-2">
-            {mode === "login" && (
-              <p className="text-sm text-muted-foreground">
-                <Link
-                  to="/admin-login"
-                  className="text-primary hover:underline"
-                >
-                  Admin Login
-                </Link>
-                {" · "}
-                <Link
-                  to="/therapist-login"
-                  className="text-primary hover:underline"
-                >
-                  Therapist Login
-                </Link>
-              </p>
-            )}
+          <div className="mt-6 text-center">
             <p className="text-sm text-muted-foreground">
               <Link to="/" className="text-primary hover:underline">
                 ← Back to Home
